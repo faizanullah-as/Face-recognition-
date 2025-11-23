@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Capture – Face Recognition</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .navbar {
+            background: #0a74da;
+            padding: 15px;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            margin-top: 25px;
+        }
+
+        .camera-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.20);
+        }
+
+        #video {
+            width: 100%;
+            height: 400px;
+            background: black;
+            border-radius: 12px;
+        }
+
+        .details-box {
+            margin-top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.20);
+        }
+
+        .info-row {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .info-row span {
+            font-weight: 600;
+        }
+
+        .present {
+            color: green;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #0a74da;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #065bb5;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP NAVIGATION -->
+<div class="navbar">
+    Attendance Capture – Face Recognition System
+</div>
+
+<div class="container">
+
+    <!-- CAMERA LIVE STREAM -->
+    <div class="camera-box">
+        <h2>Live Camera</h2>
+        <video id="video" autoplay></video>
+
+        <button onclick="startRecognition()">Start Recognition</button>
+    </div>
+
+    <!-- RECOGNITION DETAILS -->
+    <div class="details-box">
+        <h2>Recognition Details</h2>
+
+        <div class="info-row">Student Name: <span id="studentName">—</span></div>
+        <div class="info-row">Time: <span id="time">—</span></div>
+        <div class="info-row">Match Confidence: <span id="confidence">—</span></div>
+        <div class="info-row">Attendance Status: <span id="status" class="present">—</span></div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT SECTION -->
+<script>
+
+    // ================= START CAMERA STREAM =================
+    const video = document.getElementById("video");
+
+    if (navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                alert("Camera access blocked");
+            });
+    }
+
+    // ============== SIMULATED RECOGNITION FUNCTION ==============
+    // Replace this part with REAL backend ML API
+    function startRecognition() {
+
+        // Simulating recognition delay
+        setTimeout(() => {
+
+            // Simulated Data (Replace from backend JSON)
+            let name = "Faizan Khan";
+            let time = new Date().toLocaleTimeString();
+            let confidence = "97%";
+            let status = "Present";
+
+            document.getElementById("studentName").innerText = name;
+            document.getElementById("time").innerText = time;
+            document.getElementById("confidence").innerText = confidence;
+            document.getElementById("status").innerText = status;
+
+            // Sound notification for attendance success
+            let audio = new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
+            audio.play();
+
+        }, 2000); // 2-sec delay for simulation
+    }
+
+</script>
+
+</body>
+</html>

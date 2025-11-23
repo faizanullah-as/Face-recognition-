@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Records</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #eef2f7;
+        }
+
+        .navbar {
+            background: #0a74da;
+            padding: 15px;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Filter section */
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 11px 18px;
+            background: #0a74da;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #065bb5;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.20);
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background: #0a74da;
+            color: white;
+            font-weight: 600;
+        }
+
+        .present {
+            color: green;
+            font-weight: 700;
+        }
+        .absent {
+            color: red;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================== TOP NAVBAR ================== -->
+<div class="navbar">
+    Attendance Records
+</div>
+
+<div class="container">
+
+    <h2>Attendance Table</h2>
+
+    <!-- ================== FILTERS SECTION ================== -->
+    <div class="filters">
+
+        <!-- Search by name -->
+        <input type="text" id="searchName" placeholder="Search by name..." onkeyup="filterTable()">
+
+        <!-- Filter by date -->
+        <input type="date" id="filterDate" onchange="filterTable()">
+
+        <!-- Filter by class -->
+        <select id="filterClass" onchange="filterTable()">
+            <option value="">Filter by Class</option>
+            <option>BSCS 1st Semester</option>
+            <option>BSCS 2nd Semester</option>
+            <option>BSCS 3rd Semester</option>
+            <option>BSCS 4th Semester</option>
+        </select>
+
+        <!-- Export to Excel -->
+        <button onclick="exportTableToExcel()">Export to Excel</button>
+    </div>
+
+    <!-- ================== ATTENDANCE TABLE ================== -->
+    <table id="attendanceTable">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Class</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <!-- EXAMPLE DATA — Replace with backend data -->
+            <tr>
+                <td>Faizan Khan</td>
+                <td>2025-11-20</td>
+                <td>09:12 AM</td>
+                <td>BSCS 3rd Semester</td>
+                <td class="present">Present</td>
+            </tr>
+            <tr>
+                <td>Ali Raza</td>
+                <td>2025-11-20</td>
+                <td>09:18 AM</td>
+                <td>BSCS 3rd Semester</td>
+                <td class="present">Present</td>
+            </tr>
+            <tr>
+                <td>Ahmed Nawaz</td>
+                <td>2025-11-19</td>
+                <td>09:05 AM</td>
+                <td>BSCS 2nd Semester</td>
+                <td class="absent">Absent</td>
+            </tr>
+            <tr>
+                <td>Sana Fatima</td>
+                <td>2025-11-20</td>
+                <td>09:10 AM</td>
+                <td>BSCS 1st Semester</td>
+                <td class="present">Present</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<!-- ================== JAVASCRIPT SECTION ================== -->
+<script>
+
+    // ======================================================================
+    // FUNCTION: FILTERING SYSTEM (name + date + class)
+    // ======================================================================
+    function filterTable() {
+        let searchName = document.getElementById("searchName").value.toLowerCase();
+        let filterDate = document.getElementById("filterDate").value;
+        let filterClass = document.getElementById("filterClass").value;
+
+        let table = document.getElementById("attendanceTable");
+        let rows = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < rows.length; i++) {
+
+            let name = rows[i].getElementsByTagName("td")[0].innerHTML.toLowerCase();
+            let date = rows[i].getElementsByTagName("td")[1].innerHTML;
+            let className = rows[i].getElementsByTagName("td")[3].innerHTML;
+
+            let show = true;
+
+            if (searchName && !name.includes(searchName)) show = false;
+            if (filterDate && date !== filterDate) show = false;
+            if (filterClass && className !== filterClass) show = false;
+
+            rows[i].style.display = show ? "" : "none";
+        }
+    }
+
+
+    // ======================================================================
+    // FUNCTION: EXPORT TABLE TO EXCEL (.xlsx format)
+    // ======================================================================
+    function exportTableToExcel() {
+        let table = document.getElementById("attendanceTable");
+        let html = table.outerHTML;
+
+        let a = document.createElement("a");
+        a.href = "data:application/vnd.ms-excel," + encodeURIComponent(html);
+        a.download = "Attendance_Records.xls";
+        a.click();
+    }
+
+</script>
+
+</body>
+</html>
+
+
+

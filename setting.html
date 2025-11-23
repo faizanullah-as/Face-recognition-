@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Face Recognition Attendance System</title>
+    
+    <!-- Simple Styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+
+        .settings-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #e8e8e8;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========================================================= -->
+    <!--                  CHANGE PASSWORD SECTION                   -->
+    <!-- ========================================================= -->
+    <div class="settings-section">
+        <h2>Change Password</h2>
+
+        <!-- Current password -->
+        <label>Current Password</label>
+        <input type="password" placeholder="Enter current password">
+
+        <!-- New password -->
+        <label>New Password</label>
+        <input type="password" placeholder="Enter new password">
+
+        <!-- Confirm new password -->
+        <label>Confirm New Password</label>
+        <input type="password" placeholder="Confirm new password">
+
+        <button>Update Password</button>
+    </div>
+
+
+
+
+    <!-- ========================================================= -->
+    <!--                     MANAGE USERS SECTION                   -->
+    <!-- ========================================================= -->
+    <div class="settings-section">
+        <h2>Manage Users</h2>
+
+        <!-- Form for adding a new user -->
+        <h3>Add New User</h3>
+
+        <label>User Role</label>
+        <select>
+            <option>Admin</option>
+            <option>Teacher</option>
+        </select>
+
+        <label>Username</label>
+        <input type="text" placeholder="Enter username">
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password">
+
+        <button>Add User</button>
+
+        <!-- Existing users table -->
+        <h3>All Users</h3>
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+
+            <tr>
+                <td>admin123</td>
+                <td>Admin</td>
+                <td>
+                    <button>Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>teacher01</td>
+                <td>Teacher</td>
+                <td>
+                    <button>Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+
+
+
+    <!-- ========================================================= -->
+    <!--                    CAMERA CONFIGURATION                    -->
+    <!-- ========================================================= -->
+    <div class="settings-section">
+        <h2>Camera Configuration</h2>
+
+        <label>Select Camera</label>
+        <select>
+            <option>Default Camera</option>
+            <option>External USB Camera</option>
+            <option>IP Camera</option>
+        </select>
+
+        <label>Resolution</label>
+        <select>
+            <option>720p</option>
+            <option>1080p</option>
+            <option>4K</option>
+        </select>
+
+        <label>Frame Rate</label>
+        <select>
+            <option>15 FPS</option>
+            <option>30 FPS</option>
+            <option>60 FPS</option>
+        </select>
+
+        <button>Save Settings</button>
+    </div>
+
+
+
+
+    <!-- ========================================================= -->
+    <!--                      BACKUP & RESTORE                      -->
+    <!-- ========================================================= -->
+    <div class="settings-section">
+        <h2>Backup & Restore Data</h2>
+
+        <p><b>Download Backup:</b></p>
+        <button>Download Attendance Backup</button>
+        <br><br>
+
+        <p><b>Restore Backup:</b></p>
+        <input type="file">
+        <button>Upload Backup</button>
+    </div>
+
+</div>
+
+</body>
+</html>

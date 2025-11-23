@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration – Admin Panel</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #eef2f7;
+        }
+
+        .navbar {
+            background: #0a74da;
+            padding: 15px;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            margin-top: 5px;
+            font-size: 15px;
+        }
+
+        .photo-section {
+            margin-top: 20px;
+        }
+
+        .upload-preview {
+            width: 180px;
+            height: 180px;
+            border: 2px dashed #888;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #fafafa;
+        }
+
+        .upload-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Webcam box */
+        #camera {
+            width: 300px;
+            height: 220px;
+            background: #000;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 12px 20px;
+            background: #0a74da;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #065bb5;
+        }
+
+        .submit-btn {
+            margin-top: 25px;
+            width: 100%;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ====================== TOP NAVIGATION ====================== -->
+<div class="navbar">
+    Admin Panel – Student Registration
+</div>
+
+<!-- ====================== MAIN FORM CONTAINER ====================== -->
+<div class="container">
+
+    <h2>Register New Student</h2>
+
+    <!-- FORM START -->
+    <form>
+
+        <!-- Student Name -->
+        <label>Student Name</label>
+        <input type="text" placeholder="Enter student full name" required>
+
+        <!-- Roll Number -->
+        <label>Roll Number</label>
+        <input type="text" placeholder="Enter roll number" required>
+
+        <!-- Department -->
+        <label>Department</label>
+        <select required>
+            <option value="">Select Department</option>
+            <option>Computer Science</option>
+            <option>Software Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>IT</option>
+        </select>
+
+        <!-- Class -->
+        <label>Class</label>
+        <select required>
+            <option value="">Select Class</option>
+            <option>BSCS 1st Semester</option>
+            <option>BSCS 2nd Semester</option>
+            <option>BSCS 3rd Semester</option>
+            <option>BSCS 4th Semester</option>
+        </select>
+
+        <!-- ====================== PHOTO UPLOAD SECTION ====================== -->
+        <div class="photo-section">
+            <h3>Student Photo</h3>
+
+            <!-- Photo Preview Box -->
+            <div class="upload-preview" id="previewBox">
+                <span>No Image</span>
+            </div>
+
+            <!-- Upload from File -->
+            <label>Upload Photo</label>
+            <input type="file" id="photoUpload" accept="image/*">
+
+            <!-- OR capture from webcam -->
+            <h3>Or Capture from Webcam</h3>
+
+            <!-- Video Stream -->
+            <video id="camera" autoplay></video>
+
+            <!-- Button to capture frame -->
+            <button type="button" onclick="capturePhoto()">Capture Photo</button>
+
+            <!-- Hidden Canvas to store captured image -->
+            <canvas id="canvas" width="300" height="220" style="display:none;"></canvas>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="submit-btn">Submit Student Data</button>
+
+    </form>
+</div>
+
+<!-- ====================== JAVASCRIPT FOR CAMERA + PREVIEW ====================== -->
+<script>
+    // ========== LIVE CAMERA STREAM ==========
+    const video = document.getElementById("camera");
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true })
+        .then(function(stream) {
+            video.srcObject = stream;
+        });
+    }
+
+    // ========== CAPTURE WEBCAM PHOTO ==========
+    function capturePhoto() {
+        const canvas = document.getElementById("canvas");
+        const context = canvas.getContext("2d");
+
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const dataURL = canvas.toDataURL("image/png");
+
+        document.getElementById("previewBox").innerHTML =
+            `<img src="${dataURL}">`;
+    }
+
+    // ========== IMAGE UPLOAD PREVIEW ==========
+    document.getElementById("photoUpload").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            document.getElementById("previewBox").innerHTML =
+                `<img src="${reader.result}">`;
+        };
+
+        if (file) {
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+</body>
+</html>
